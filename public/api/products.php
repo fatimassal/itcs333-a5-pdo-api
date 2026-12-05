@@ -71,7 +71,7 @@ function formatProduct(array $row): array
 }
 
 try {
-    $pdo = function_exists('getDb') ? getDb() : (function_exists('getPDO') ? getPDO() : ($pdo ?? null));
+   $pdo = db();
     if (!$pdo instanceof PDO) {
         throw new RuntimeException('Database connection not initialized.');
     }
